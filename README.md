@@ -33,6 +33,7 @@ assets/three/       # Three.js room renderer (WebGL)
   viewer.html       # Generated self-contained bundle — do not edit
   furniture/core/   # Geometry kit, material library, model registry
   furniture/models/ # One file per furniture family (seating, plants, car…)
+  room/             # Floor and wall surfaces, windows, doors, curtains, AC, TVs, lamps
 scripts/bundle_viewer.sh     # Rebuild viewer.html after editing JS files
 scripts/render_previews.js   # Re-render premium catalog thumbnails
 ```
