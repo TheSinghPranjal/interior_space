@@ -119,10 +119,14 @@
     return segs;
   }
 
+  /** Furniture that lies flat on the floor and can be walked over. */
+  const WALKABLE_FURNITURE = ['rug'];
+
   function buildFurnitureObstacles(furniture, layout) {
     const obstacles = [];
     const { w, l } = layout;
     (furniture || []).forEach((item) => {
+      if (WALKABLE_FURNITURE.includes(item.type)) return;
       const fw = (item.width || 1) * FT;
       const fd = (item.depth || 1) * FT;
       const x = (item.blueprintX - 0.5) * w;

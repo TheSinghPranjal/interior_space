@@ -1,5 +1,6 @@
 import '../core/utils/blueprint_placement.dart';
 import 'enums.dart';
+import 'furniture_spec.dart';
 import 'premium_catalog_item.dart';
 import 'room_dimensions.dart';
 
@@ -92,26 +93,8 @@ class FurnitureItem {
     );
   }
 
-  bool get supportsTextureUpload => switch (type) {
-        FurnitureType.bed ||
-        FurnitureType.sofa ||
-        FurnitureType.table ||
-        FurnitureType.diningTable ||
-        FurnitureType.tvUnit ||
-        FurnitureType.chair ||
-        FurnitureType.wardrobe ||
-        FurnitureType.storageUnit ||
-        FurnitureType.kitchenChimney ||
-        FurnitureType.sink ||
-        FurnitureType.toilet ||
-        FurnitureType.washingMachine ||
-        FurnitureType.bathtub ||
-        FurnitureType.flowerPot ||
-        FurnitureType.fridge ||
-        FurnitureType.shoeRack ||
-        FurnitureType.car =>
-          true,
-      };
+  /// Every 3D model maps an uploaded texture onto its main material.
+  bool get supportsTextureUpload => true;
 
   bool get isWallMounted => type.isWallMounted;
 
@@ -214,12 +197,26 @@ class FurnitureItem {
     );
   }
 
+  /// Switches a car to [style], taking on that style's size and catalog entry.
+  FurnitureItem withCarBodyStyle(CarBodyStyle style) {
+    final size = style.size;
+    return copyWith(
+      variant: style.name,
+      width: size.width,
+      height: size.height,
+      depth: size.depth,
+      premiumCatalogId:
+          isPremiumCatalogItem ? premiumCatalogForCar(style).idKey : null,
+    );
+  }
+
   static FurnitureItem fromPremiumCatalog(
     PremiumCatalogDefinition catalog,
     String id, {
     int index = 0,
     RoomDimensions? dimensions,
   }) {
+    final carStyle = catalog.carBodyStyle;
     final base = FurnitureItem(
       id: id,
       type: catalog.baseType,
@@ -228,23 +225,11 @@ class FurnitureItem {
       depth: catalog.depth,
       color: catalog.color,
       premiumCatalogId: catalog.idKey,
-      variant: catalog.baseType == FurnitureType.car
-          ? CarBodyStyle.sedan.name
-          : null,
-      materialPreset: catalog.baseType == FurnitureType.car
-          ? FurnitureMaterialPreset.glossy.name
-          : null,
+      variant: carStyle?.name,
+      materialPreset:
+          carStyle == null ? null : FurnitureMaterialPreset.glossy.name,
     );
-    if (dimensions == null) return base;
-    final cols = 3;
-    final row = index ~/ cols;
-    final col = index % cols;
-    final bx = 0.22 + col * 0.28;
-    final by = 0.28 + row * 0.22;
-    return base.copyWith(
-      blueprintX: bx.clamp(0.12, 0.88),
-      blueprintY: by.clamp(0.12, 0.88),
-    );
+    return dimensions == null ? base : base._atGridSlot(index);
   }
 
   static FurnitureItem defaultForType(
@@ -253,170 +238,34 @@ class FurnitureItem {
     int index = 0,
     RoomDimensions? dimensions,
   }) {
-    final base = switch (type) {
-      FurnitureType.bed => FurnitureItem(
-          id: id,
-          type: type,
-          width: 6.5,
-          height: 2.5,
-          depth: 6.5,
-          color: '#5D4037',
-        ),
-      FurnitureType.sofa => FurnitureItem(
-          id: id,
-          type: type,
-          width: 7.0,
-          height: 3.0,
-          depth: 3.0,
-          color: '#455A64',
-        ),
-      FurnitureType.table => FurnitureItem(
-          id: id,
-          type: type,
-          width: 4.0,
-          height: 2.5,
-          depth: 2.5,
-          color: '#6D4C41',
-        ),
-      FurnitureType.diningTable => FurnitureItem(
-          id: id,
-          type: type,
-          width: 5.0,
-          height: 2.5,
-          depth: 3.0,
-          color: '#6D4C41',
-          variant: DiningTableShape.rectangular.name,
-          materialPreset: FurnitureMaterialPreset.wood.name,
-        ),
-      FurnitureType.tvUnit => FurnitureItem(
-          id: id,
-          type: type,
-          width: 5.0,
-          height: 2.0,
-          depth: 1.5,
-          color: '#37474F',
-        ),
-      FurnitureType.chair => FurnitureItem(
-          id: id,
-          type: type,
-          width: 2.0,
-          height: 3.0,
-          depth: 2.0,
-          color: '#78909C',
-        ),
-      FurnitureType.wardrobe => FurnitureItem(
-          id: id,
-          type: type,
-          width: 6.0,
-          height: 7.0,
-          depth: 2.0,
-          color: '#6D4C41',
-        ),
-      FurnitureType.storageUnit => FurnitureItem(
-          id: id,
-          type: type,
-          width: 2.0,
-          height: 3.0,
-          depth: 1.5,
-          color: '#558B2F',
-          variant: StorageUnitStyle.singleDoor.name,
-          materialPreset: FurnitureMaterialPreset.wood.name,
-          heightFromFloor: 0,
-        ),
-      FurnitureType.kitchenChimney => FurnitureItem(
-          id: id,
-          type: type,
-          width: 3.0,
-          height: 2.5,
-          depth: 1.2,
-          color: '#C4C8CC',
-          variant: KitchenChimneyStyle.wallMounted.name,
-          materialPreset: FurnitureMaterialPreset.stainlessSteel.name,
-          heightFromFloor: 5.5,
-        ),
-      FurnitureType.sink => FurnitureItem(
-          id: id,
-          type: type,
-          width: 2.5,
-          height: 3.2,
-          depth: 1.8,
-          color: '#78909C',
-        ),
-      FurnitureType.toilet => FurnitureItem(
-          id: id,
-          type: type,
-          width: 1.6,
-          height: 2.8,
-          depth: 2.6,
-          color: '#FAFAFA',
-        ),
-      FurnitureType.washingMachine => FurnitureItem(
-          id: id,
-          type: type,
-          width: 2.2,
-          height: 3.0,
-          depth: 2.5,
-          color: '#ECEFF1',
-        ),
-      FurnitureType.bathtub => FurnitureItem(
-          id: id,
-          type: type,
-          width: 2.5,
-          height: 2.0,
-          depth: 5.0,
-          color: '#FAFAFA',
-        ),
-      FurnitureType.flowerPot => FurnitureItem(
-          id: id,
-          type: type,
-          width: 1.2,
-          height: 2.5,
-          depth: 1.2,
-          color: '#BF360C',
-        ),
-      FurnitureType.fridge => FurnitureItem(
-          id: id,
-          type: type,
-          width: 2.5,
-          height: 5.5,
-          depth: 2.5,
-          color: '#ECEFF1',
-        ),
-      FurnitureType.shoeRack => FurnitureItem(
-          id: id,
-          type: type,
-          width: 3.5,
-          height: 3.0,
-          depth: 1.2,
-          color: '#6D4C41',
-        ),
-      FurnitureType.car => FurnitureItem(
-          id: id,
-          type: type,
-          width: 6.0,
-          height: 4.8,
-          depth: 15.0,
-          color: '#1E3A5F',
-          variant: CarBodyStyle.sedan.name,
-          materialPreset: FurnitureMaterialPreset.glossy.name,
-        ),
-    };
-
+    final spec = type.spec;
+    final base = FurnitureItem(
+      id: id,
+      type: type,
+      width: spec.width,
+      height: spec.height,
+      depth: spec.depth,
+      color: spec.color,
+      variant: spec.variant,
+      materialPreset: spec.materialPreset?.name,
+      heightFromFloor: spec.heightFromFloor,
+    );
     if (base.isWallMounted) {
       return base.copyWith(
         positionFromEdge: base.positionFromEdge + index * 1.5,
       );
     }
+    return base._atGridSlot(index);
+  }
 
-    final cols = 3;
-    final row = index ~/ cols;
-    final col = index % cols;
-    final bx = 0.22 + col * 0.28;
-    final by = 0.28 + row * 0.22;
-
-    return base.copyWith(
-      blueprintX: bx.clamp(0.12, 0.88),
-      blueprintY: by.clamp(0.12, 0.88),
+  /// Spreads newly added items over a 3-column grid so they do not stack.
+  FurnitureItem _atGridSlot(int index) {
+    const columns = 3;
+    final x = 0.22 + (index % columns) * 0.28;
+    final y = 0.28 + (index ~/ columns) * 0.22;
+    return copyWith(
+      blueprintX: x.clamp(0.12, 0.88),
+      blueprintY: y.clamp(0.12, 0.88),
     );
   }
 

@@ -29,11 +29,23 @@ lib/
 └── widgets/        # Editors, blueprint canvas, 3D viewer
 
 assets/three/       # Three.js room renderer (WebGL)
-  viewer.html       # Self-contained bundle (Three.js + OrbitControls + renderer)
-scripts/bundle_viewer.sh  # Rebuild viewer.html after editing JS files
+  index.html        # Lists the scripts to bundle, in load order
+  viewer.html       # Generated self-contained bundle — do not edit
+  furniture/core/   # Geometry kit, material library, model registry
+  furniture/models/ # One file per furniture family (seating, plants, car…)
+scripts/bundle_viewer.sh     # Rebuild viewer.html after editing JS files
+scripts/render_previews.js   # Re-render premium catalog thumbnails
 ```
 
 **3D Engine:** Flutter + Three.js via `flutter_inappwebview` (WebGL-based renderer). All JS is bundled offline into `viewer.html` — no CDN required.
+
+### Adding a furniture item
+
+1. Add it to `FurnitureType` (label and icon) in `lib/models/enums.dart`, and its size in `lib/models/furniture_spec.dart`
+2. Call `registry.register('<typeName>', …)` in a file under `assets/three/furniture/models/`
+3. Run `scripts/bundle_viewer.sh`, then `flutter test` — it fails if a type has no 3D model
+
+For a premium catalog item, add it to `lib/models/premium_catalog_item.dart` and also run `node scripts/render_previews.js`.
 
 **State:** Riverpod with auto-save to SharedPreferences
 

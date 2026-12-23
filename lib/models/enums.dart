@@ -103,6 +103,28 @@ enum FurnitureType {
   wardrobe,
   washingMachine,
   toilet,
+  armchair,
+  sectionalSofa,
+  ottoman,
+  officeChair,
+  barStool,
+  coffeeTable,
+  nightstand,
+  dresser,
+  bookshelf,
+  bunkBed,
+  babyCrib,
+  stove,
+  kitchenIsland,
+  floorLamp,
+  standingMirror,
+  coatRack,
+  rug,
+  aquarium,
+  fireplace,
+  poojaMandir,
+  treadmill,
+  piano,
 }
 
 enum DiningTableShape { rectangular, round }
@@ -117,7 +139,7 @@ enum StairMaterialPreset {
   metallic,
 }
 
-enum CarBodyStyle { sedan }
+enum CarBodyStyle { sedan, suv, hatchback, sports }
 
 enum StorageUnitStyle { singleDoor, doubleDoor, drawerUnit, openShelf }
 
@@ -209,6 +231,28 @@ extension FurnitureTypeLabel on FurnitureType {
         FurnitureType.flowerPot => 'Flower Pot',
         FurnitureType.fridge => 'Fridge',
         FurnitureType.shoeRack => 'Shoe Rack',
+        FurnitureType.armchair => 'Armchair',
+        FurnitureType.sectionalSofa => 'L-Shaped Sofa',
+        FurnitureType.ottoman => 'Ottoman',
+        FurnitureType.officeChair => 'Office Chair',
+        FurnitureType.barStool => 'Bar Stool',
+        FurnitureType.coffeeTable => 'Coffee Table',
+        FurnitureType.nightstand => 'Nightstand',
+        FurnitureType.dresser => 'Dresser',
+        FurnitureType.bookshelf => 'Bookshelf',
+        FurnitureType.bunkBed => 'Bunk Bed',
+        FurnitureType.babyCrib => 'Baby Crib',
+        FurnitureType.stove => 'Stove & Oven',
+        FurnitureType.kitchenIsland => 'Kitchen Island',
+        FurnitureType.floorLamp => 'Floor Lamp',
+        FurnitureType.standingMirror => 'Standing Mirror',
+        FurnitureType.coatRack => 'Coat Rack',
+        FurnitureType.rug => 'Rug',
+        FurnitureType.aquarium => 'Aquarium',
+        FurnitureType.fireplace => 'Fireplace',
+        FurnitureType.poojaMandir => 'Pooja Mandir',
+        FurnitureType.treadmill => 'Treadmill',
+        FurnitureType.piano => 'Piano',
       };
 
   IconData get icon => switch (this) {
@@ -229,6 +273,28 @@ extension FurnitureTypeLabel on FurnitureType {
         FurnitureType.flowerPot => Icons.local_florist,
         FurnitureType.fridge => Icons.inventory_2,
         FurnitureType.shoeRack => Icons.grid_view,
+        FurnitureType.armchair => Icons.chair_outlined,
+        FurnitureType.sectionalSofa => Icons.weekend_outlined,
+        FurnitureType.ottoman => Icons.event_seat_outlined,
+        FurnitureType.officeChair => Icons.chair_alt,
+        FurnitureType.barStool => Icons.local_bar,
+        FurnitureType.coffeeTable => Icons.coffee,
+        FurnitureType.nightstand => Icons.bedroom_parent_outlined,
+        FurnitureType.dresser => Icons.dns_outlined,
+        FurnitureType.bookshelf => Icons.menu_book,
+        FurnitureType.bunkBed => Icons.bedroom_child_outlined,
+        FurnitureType.babyCrib => Icons.crib,
+        FurnitureType.stove => Icons.microwave,
+        FurnitureType.kitchenIsland => Icons.kitchen,
+        FurnitureType.floorLamp => Icons.light,
+        FurnitureType.standingMirror => Icons.crop_portrait,
+        FurnitureType.coatRack => Icons.checkroom,
+        FurnitureType.rug => Icons.texture,
+        FurnitureType.aquarium => Icons.water,
+        FurnitureType.fireplace => Icons.fireplace,
+        FurnitureType.poojaMandir => Icons.temple_hindu,
+        FurnitureType.treadmill => Icons.directions_run,
+        FurnitureType.piano => Icons.piano,
       };
 }
 
@@ -242,6 +308,9 @@ extension DiningTableShapeLabel on DiningTableShape {
 extension CarBodyStyleLabel on CarBodyStyle {
   String get label => switch (this) {
         CarBodyStyle.sedan => 'Sedan',
+        CarBodyStyle.suv => 'SUV',
+        CarBodyStyle.hatchback => 'Hatchback',
+        CarBodyStyle.sports => 'Sports',
       };
 }
 

@@ -197,7 +197,7 @@ class _BlueprintCanvasState extends ConsumerState<BlueprintCanvas> {
                 scale: scale,
               );
             }),
-            ...design.furniture.where((f) => !f.isWallMounted).map((item) {
+            ...design.furnitureInDrawOrder.where((f) => !f.isWallMounted).map((item) {
               return _buildFloorItem(
                 item: item,
                 design: design,

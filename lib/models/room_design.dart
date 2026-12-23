@@ -8,6 +8,7 @@ import 'door_config.dart';
 import 'fan_config.dart';
 import 'floor_config.dart';
 import 'furniture_item.dart';
+import 'furniture_spec.dart';
 import 'light_config.dart';
 import 'room_dimensions.dart';
 import 'stair_config.dart';
@@ -57,6 +58,13 @@ class RoomDesign {
   final List<FanConfig> fans;
   final List<StairConfig> stairs;
   final List<FurnitureItem> furniture;
+
+  /// Furniture for 2D plans: rugs first, so items on them stay visible.
+  List<FurnitureItem> get furnitureInDrawOrder => [
+        ...furniture.where((f) => f.type.spec.isFloorCovering),
+        ...furniture.where((f) => !f.type.spec.isFloorCovering),
+      ];
+
   final List<String> aiPromptHistory;
   final SketchDocument sketch;
 

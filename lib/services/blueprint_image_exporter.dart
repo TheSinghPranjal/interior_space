@@ -191,7 +191,7 @@ class _BlueprintExportPainter {
   }
 
   void _drawFurniture(Canvas canvas) {
-    for (final item in design.furniture) {
+    for (final item in design.furnitureInDrawOrder) {
       final label = FurnitureItem.displayLabel(design.furniture, item);
       final color = ColorUtils.fromHex(item.color);
       if (item.isWallMounted) {

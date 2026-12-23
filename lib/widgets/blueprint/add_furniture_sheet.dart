@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../models/enums.dart';
 import '../../models/furniture_item.dart';
+import '../../models/furniture_spec.dart';
 import '../../models/wall_tv_unit_config.dart';
 import '../../providers/room_design_provider.dart';
 
@@ -29,9 +30,7 @@ class AddFurnitureSheet extends ConsumerWidget {
               spacing: 8,
               runSpacing: 8,
               children: [
-                ...FurnitureType.values
-                    .where((type) => type != FurnitureType.car)
-                    .map((type) {
+                ...FurnitureTypeSpec.placeable.map((type) {
                   return ActionChip(
                     avatar: Icon(type.icon, size: 16),
                     label: Text(type.label),

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../models/enums.dart';
 import '../../models/furniture_item.dart';
+import '../../models/furniture_spec.dart';
 import '../../models/premium_catalog_item.dart';
 import '../../models/room_design.dart';
 import '../../providers/placed_item_clipboard_provider.dart';
@@ -152,9 +153,7 @@ class _FurnitureEditorState extends ConsumerState<FurnitureEditor> {
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      ...FurnitureType.values
-                          .where((type) => type != FurnitureType.car)
-                          .map((type) {
+                      ...FurnitureTypeSpec.placeable.map((type) {
                         return ActionChip(
                           avatar: Icon(type.icon, size: 16),
                           label: Text(type.label),
@@ -416,15 +415,15 @@ class _FurnitureCardState extends ConsumerState<_FurnitureCard>
               label: 'Width',
               value: item.width,
               min: 1,
-              max: item.type == FurnitureType.car ? 10 : 12,
+              max: item.type.spec.maxWidth,
               suffix: 'ft',
               onChanged: enabled ? (v) => notifier.updateFurniture(item.copyWith(width: v)) : null,
             ),
             DimensionSlider(
               label: 'Height',
               value: item.height,
-              min: 1,
-              max: item.type == FurnitureType.car ? 8 : 9,
+              min: item.type.spec.minHeight,
+              max: item.type.spec.maxHeight,
               suffix: 'ft',
               onChanged: enabled ? (v) => notifier.updateFurniture(item.copyWith(height: v)) : null,
             ),
@@ -432,7 +431,7 @@ class _FurnitureCardState extends ConsumerState<_FurnitureCard>
               label: 'Depth',
               value: item.depth,
               min: 1,
-              max: item.type == FurnitureType.car ? 22 : 8,
+              max: item.type.spec.maxDepth,
               suffix: 'ft',
               onChanged: enabled ? (v) => notifier.updateFurniture(item.copyWith(depth: v)) : null,
             ),
@@ -486,7 +485,7 @@ class _FurnitureCardState extends ConsumerState<_FurnitureCard>
           onChanged: enabled
               ? (s) {
                   if (s != null) {
-                    notifier.updateFurniture(item.copyWith(variant: s.name));
+                    notifier.updateFurniture(item.withCarBodyStyle(s));
                   }
                 }
               : null,
