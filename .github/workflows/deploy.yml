@@ -51,9 +51,11 @@ jobs:
         run: flutter test
 
       # flutter pub get on the runner rewrites the tracked pubspec.lock even when
-      # resolution did not change. Commit only pubspec.yaml. The clean-tree check
-      # below ignores pubspec.lock and other pub-get artifacts so that rewrite
-      # does not fail the job before the build.
+      # resolution did not change. It also regenerates tracked desktop plugin
+      # registrants for every platform, including Windows files this Linux job
+      # never builds. Commit only pubspec.yaml. Restore those generated plugin
+      # files, then ignore pubspec.lock and other pub-get artifacts so the
+      # clean-tree check still fails on unexpected edits.
       - name: Bump pubspec build number and push
         run: |
           # BEGIN bump
@@ -100,6 +102,20 @@ jobs:
               echo "FULL_VERSION=${new_version}"
             } >> "$GITHUB_ENV"
           fi
+
+          # flutter pub get writes these on every platform. Android, iOS, and
+          # web registrants are gitignored; the desktop copies below are tracked
+          # and can change when the plugin list or Flutter's sort order differs
+          # from the committed files. Restore them so that rewrite is not
+          # treated as an unexpected edit. Any other modification still fails.
+          git restore --source=HEAD --worktree -- \
+            windows/flutter/generated_plugin_registrant.cc \
+            windows/flutter/generated_plugin_registrant.h \
+            windows/flutter/generated_plugins.cmake \
+            linux/flutter/generated_plugin_registrant.cc \
+            linux/flutter/generated_plugin_registrant.h \
+            linux/flutter/generated_plugins.cmake \
+            macos/Flutter/GeneratedPluginRegistrant.swift
 
           git add -- pubspec.yaml
           staged=$(git diff --cached --name-only)
