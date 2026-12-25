@@ -1,7 +1,7 @@
 name: interior_space
 description: "3D Room Designer & Visualizer - Design and explore rooms in real-time 3D."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.11.3
