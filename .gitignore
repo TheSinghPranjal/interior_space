@@ -47,6 +47,7 @@ app.*.map.json
 # ===========================
 android/key.properties
 android/app/upload-keystore.jks
+android/app/keystore/
 
 # (Optional) If you use a different keystore name
 *.jks
